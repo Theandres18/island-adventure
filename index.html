@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Island Adventure</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="escena" aria-label="Isla al atardecer. Toca para empezar."></canvas>
+
+<nav id="menu" aria-label="Menú principal" hidden>
+  <button id="select" class="select"><span class="boton-a">A</span> SELECT</button>
+  <button data-op="nuevo">NEW GAME</button>
+  <button data-op="continuar">CONTINUE</button>
+  <button data-op="opciones">OPTIONS</button>
+</nav>
+
+<section id="opciones" class="panel" hidden aria-label="Opciones">
+  <h2>OPTIONS</h2>
+  <label>Volumen <input type="range" id="volumen" min="0" max="100"></label>
+  <label>Velocidad de efectos <input type="range" id="velocidad" min="25" max="200" step="25"></label>
+  <button id="sonido"></button>
+  <button id="pantalla">Pantalla completa</button>
+  <button id="ejemplo">Probar guardado de ejemplo</button>
+  <button id="borrar">Borrar guardado</button>
+  <button data-cerrar>Volver</button>
+  <p id="aviso-op" role="status"></p>
+</section>
+
+<section id="partida" class="panel" hidden aria-label="Partida guardada">
+  <h2>CONTINUE</h2>
+  <p id="resumen"></p>
+  <button id="seguir">Seguir explorando</button>
+  <button data-cerrar>Volver</button>
+</section>
+
+<div id="vista" hidden>
+  <p id="texto" aria-live="polite"></p>
+  <button id="volver">◀ Volver al título</button>
+</div>
+
+<p id="ayuda" hidden></p>
+
+<div id="hud" hidden>
+  <header>
+    <span id="animo" title="Ánimo"></span>
+    <span id="despensa" title="Despensa"></span>
+    <button id="abrir-album">📖 Álbum</button>
+    <button id="inicio" aria-label="Volver al título">⌂</button>
+  </header>
+  <div id="inventario"></div>
+  <p id="banner" hidden role="status"></p>
+  <div id="dialogo" hidden><p id="dialogo-texto" aria-live="polite"></p></div>
+  <div id="dpad">
+    <button data-dir="arriba" aria-label="Arriba">▲</button>
+    <button data-dir="izq" aria-label="Izquierda">◀</button>
+    <button data-dir="der" aria-label="Derecha">▶</button>
+    <button data-dir="abajo" aria-label="Abajo">▼</button>
+  </div>
+  <div id="acciones">
+    <button id="pareja" hidden>♥ Pareja</button>
+    <button id="contexto" hidden></button>
+  </div>
+  <div id="menu-pareja" hidden></div>
+  <div id="nota" class="panel" hidden><h2 id="nota-titulo"></h2><p id="nota-texto"></p><button id="nota-cerrar">Cerrar</button></div>
+  <div id="album" hidden>
+    <h2>ÁLBUM DE RECUERDOS</h2>
+    <div id="cartas"></div>
+    <p id="contador"></p>
+    <nav><button id="antes" aria-label="Página anterior">◀</button><span id="pagina"></span><button id="despues" aria-label="Página siguiente">▶</button></nav>
+    <button id="cerrar-album">Cerrar (B)</button>
+    <div id="detalle" hidden><img id="detalle-imagen" alt=""><h3 id="detalle-titulo"></h3><p id="detalle-nota"></p><button id="detalle-cerrar">Volver</button></div>
+  </div>
+</div>
+
+<script src="./js/escena.js"></script>
+<script src="./js/audio.js"></script>
+<script src="./js/core/guardado.js"></script>
+<script src="./js/core/entrada.js"></script>
+<script src="./js/datos/mundo.js"></script>
+<script src="./js/datos/rejilla.js"></script>
+<script src="./js/datos/recuerdos.js"></script>
+<script src="./js/core/rutas.js"></script>
+<script src="./js/render/sprites.js"></script>
+<script src="./js/render/efectos.js"></script>
+<script src="./js/juego.js"></script>
+<script src="./js/sistemas/novio.js"></script>
+<script src="./js/sistemas/interacciones.js"></script>
+<script src="./js/sistemas/cultivos.js"></script>
+<script src="./js/sistemas/cueva.js"></script>
+<script src="./js/sistemas/casa.js"></script>
+<script src="./js/sistemas/vecinos.js"></script>
+<script src="./js/sistemas/promesa.js"></script>
+<script src="./js/world/pets.js"></script>
+<script src="./js/sistemas/album.js"></script>
+<script src="./js/sistemas/tesoros.js"></script>
+<script src="./js/minijuegos/barra.js"></script>
+<script src="./js/minijuegos/pesca.js"></script>
+<script src="./js/minijuegos/cocina.js"></script>
+<script src="./js/minijuegos/picnic.js"></script>
+<script src="./js/minijuegos/musica.js"></script>
+<script src="./js/sistemas/ambiente.js"></script>
+<script src="./js/main.js"></script>
+</body>
+</html>
